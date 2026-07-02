@@ -1,239 +1,112 @@
-# 📈 TradeSphere
+# TradeSphere
 
-<div align="center">
+![TradeSphere Banner](apps/frontend/public/media/images/kite-logo.svg)
 
-### Modern Full-Stack Trading & Portfolio Management Platform
-
-A Zerodha-inspired stock trading platform built using the MERN ecosystem, designed to provide a seamless trading experience with portfolio tracking, holdings management, order monitoring, and market analytics.
-
-![GitHub Repo stars](https://img.shields.io/github/stars/Mirza-Altamash/TradeSphere?style=for-the-badge)
-![GitHub forks](https://img.shields.io/github/forks/Mirza-Altamash/TradeSphere?style=for-the-badge)
-![GitHub last commit](https://img.shields.io/github/last-commit/Mirza-Altamash/TradeSphere?style=for-the-badge)
-
-</div>
-
----
+> Modern stock & derivatives trading, simplified. TradeSphere is a premium fintech simulation platform with a scalable MERN workspace monorepo architecture.
 
 ## 🚀 Overview
 
-TradeSphere is a full-stack trading platform inspired by modern brokerage applications. The project demonstrates real-world software engineering practices including frontend development, backend API design, database integration, portfolio management, and responsive user experience.
+TradeSphere is a complete end-to-end trading platform clone designed for speed, reliability, and an exceptional user experience. It features a modern marketing frontend, a high-performance interactive trading dashboard, and a robust Express backend.
 
-The platform enables users to:
+## ✨ Key Features
 
-* Monitor investments
-* Track holdings and positions
-* Manage orders
-* Analyze portfolio performance
-* Experience a modern trading dashboard
+- **High-Performance UI**: Real-time mock price updates and instant order execution.
+- **Secure Auth**: JWT-based authentication with httpOnly refresh token flow, Zustand client state, and secure route protection.
+- **Transparent Execution**: Simulated flat-fee pricing model (₹20 intraday and F&O trades).
+- **Workspace Architecture**: Scalable NPM workspaces with shared configurations (`eslint`, `typescript`).
+- **Original Fintech Branding**: Custom UI/UX that draws inspiration from industry leaders while maintaining an original, clean aesthetic.
 
----
+## 🏗️ Architecture & Monorepo Structure
 
-## ✨ Features
-
-### 🌐 Landing Platform
-
-* Modern Responsive Interface
-* Product Showcase
-* Pricing Information
-* About Section
-* Support Section
-* User-Friendly Navigation
-
-### 📊 Trading Dashboard
-
-* Portfolio Overview
-* Holdings Management
-* Positions Tracking
-* Orders Management
-* Buy Window Interface
-* Investment Monitoring
-
-### 📈 Analytics
-
-* Interactive Charts
-* Portfolio Insights
-* Investment Summary
-* Market Visualization
-
-### 🔒 Security & Backend
-
-* RESTful APIs
-* MongoDB Integration
-* Backend Validation
-* Structured Data Models
-
----
-
-## 🏗 Architecture
-
-```text
-Frontend (React)
-        │
-        ▼
-Express.js REST APIs
-        │
-        ▼
-MongoDB Database
-```
-
----
-
-## 🛠 Tech Stack
-
-### Frontend
-
-* React.js
-* JavaScript
-* HTML5
-* CSS3
-* Bootstrap
-* Material UI
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* MongoDB
-* Mongoose
-
-### Tools
-
-* Git
-* GitHub
-* VS Code
-* Postman
-
----
-
-## 📂 Project Structure
+This project uses an `npm` workspace monorepo.
 
 ```text
 TradeSphere/
-│
-├── frontend/
-│   ├── Home
-│   ├── Products
-│   ├── Pricing
-│   ├── Support
-│   └── About
-│
-├── dashboard/
-│   ├── Holdings
-│   ├── Positions
-│   ├── Orders
-│   ├── Watchlist
-│   ├── Buy Window
-│   └── Analytics
-│
-├── backend/
-│   ├── Routes
-│   ├── Models
-│   ├── Controllers
-│   └── Database
-│
+├── apps/
+│   ├── backend/        # Express.js REST API, MongoDB, JWT auth
+│   ├── dashboard/      # React + Vite (Trading Portal on port 3001)
+│   └── frontend/       # React + Vite (Marketing Site on port 3000)
+├── packages/
+│   ├── config-eslint/  # Shared ESLint configuration
+│   └── config-typescript/ # Shared tsconfig
+├── package.json        # Root workspace package.json
 └── README.md
 ```
 
----
+## 🛠️ Tech Stack
 
-
-## ⚙️ Installation
-
-### Clone Repository
-
-```bash
-git clone https://github.com/Mirza-Altamash/TradeSphere.git
-```
-
-### Navigate to Project
-
-```bash
-cd TradeSphere
-```
-
-### Install Dependencies
-
-```bash
-npm install
-```
+### Frontend & Dashboard
+- **React 18** + **Vite**
+- **Zustand** (Global state & auth management)
+- **React Router v6** (Protected & Public routing)
+- **Vanilla CSS / Custom CSS Variables** (Theming and Design System)
+- **Material-UI Icons** / **Chart.js**
 
 ### Backend
+- **Node.js** + **Express.js**
+- **MongoDB** + **Mongoose**
+- **JWT** (Access + Refresh tokens with cookie management)
+- **Bcrypt.js** (Password hashing)
+- **Zod** (Schema validation)
+- **Express Rate Limit** & **Helmet** (Security)
 
-```bash
-cd backend
-npm install
-npm start
-```
+## 🔐 Authentication Flow
 
-### Frontend
+The application implements a secure, enterprise-grade authentication system:
+1. **Login/Signup**: Credentials are exchanged for an `accessToken` (short-lived, returned in JSON) and a `refreshToken` (long-lived, returned as an `httpOnly` cookie).
+2. **Persistence**: `Zustand` persists the `accessToken` in memory/localStorage.
+3. **Axios Interceptors**: The `api.js` client automatically attaches the `accessToken` to headers.
+4. **Silent Refresh**: On `401 Unauthorized`, the interceptor pauses outgoing requests, hits the `/auth/refresh` endpoint (which securely reads the `httpOnly` cookie), retrieves a new `accessToken`, and replays the paused requests.
+5. **Route Protection**: `ProtectedRoute` and `PublicRoute` components ensure seamless transitions between the marketing site and the private dashboard.
 
-```bash
-cd frontend
-npm install
-npm start
-```
+## 💻 Local Development Setup
 
-### Dashboard
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Mirza-Altamash/TradeSphere.git
+   cd TradeSphere
+   ```
 
-```bash
-cd dashboard
-npm install
-npm start
-```
+2. **Install all workspace dependencies**:
+   ```bash
+   npm install
+   ```
 
----
+3. **Set up Environment Variables**:
+   Copy `.env.example` to `.env` in `apps/backend/` and configure your MongoDB URI.
+   ```bash
+   # apps/backend/.env
+   PORT=3002
+   MONGO_URI=mongodb://127.0.0.1:27017/tradesphere
+   JWT_ACCESS_SECRET=your_super_secret_access_key
+   JWT_REFRESH_SECRET=your_super_secret_refresh_key
+   FRONTEND_URL=http://localhost:3000
+   DASHBOARD_URL=http://localhost:3001
+   ```
 
-## 🔧 Environment Variables
+4. **Run the Development Server**:
+   From the root folder, run all three apps concurrently:
+   ```bash
+   npm run dev
+   ```
+   - Marketing Site: `http://localhost:3000`
+   - Trading Dashboard: `http://localhost:3001`
+   - Backend API: `http://localhost:3002`
 
-Create a `.env` file inside the backend directory:
+## 📡 API Overview (High Level)
 
-```env
-PORT=3002
-MONGO_URL=your_mongodb_connection_string
-```
+- `POST /auth/signup` - Register a new user
+- `POST /auth/login` - Authenticate and receive JWTs
+- `POST /auth/refresh` - Silently refresh access token using cookie
+- `POST /auth/logout` - Clear refresh cookie
+- `GET /allHoldings` - Fetch portfolio holdings
+- `GET /allPositions` - Fetch open positions
+- `GET /allOrders` - Fetch order history
 
----
+## 👨‍💻 Author
 
-## 🎯 Key Learning Outcomes
+**Mirza Altamash**
 
-This project helped me strengthen my skills in:
+## 📄 License
 
-* Full Stack Development
-* React.js Development
-* Node.js & Express.js
-* MongoDB Database Design
-* REST API Development
-* Portfolio Data Management
-* Responsive UI Design
-* Software Architecture
-* Git & Version Control
-
----
-
-## 👨‍💻 Developer
-
-### Mirza Altamash Baig
-
-Full Stack Developer | MERN Stack Engineer | AI Enthusiast
-
-📧 Email: [mirzaaltamash203@gmail.com](mailto:mirzaaltamash203@gmail.com)
-
-💼 LinkedIn: https://www.linkedin.com/in/mirza-altamash
-
-🐙 GitHub: https://github.com/Mirza-Altamash
-
----
-
-## ⭐ Support
-
-If you found this project interesting, consider giving it a star ⭐.
-
-Your support motivates future development and open-source contributions.
-
----
-
-### "Building scalable applications, solving real-world problems, and continuously learning new technologies."
-
+This project is for educational and simulation purposes. Feel free to fork and use it as a reference for scalable React/Node.js architecture.

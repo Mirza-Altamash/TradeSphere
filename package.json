@@ -1,5 +1,23 @@
 {
-  "dependencies": {
-    "axios": "^1.13.6"
+  "name": "zerodha-clone-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zerodha Clone Modernized Monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=@zerodha/backend",
+    "dev:dashboard": "npm run dev --workspace=@zerodha/dashboard",
+    "dev:frontend": "npm run dev --workspace=@zerodha/frontend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:dashboard\" \"npm run dev:frontend\"",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "npm run format --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.3"
   }
 }
